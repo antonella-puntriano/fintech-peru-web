@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abrir mi Empresa en Perú | NUO × Àlaya Capital</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.ae-hero { background:var(--navy); padding:100px 52px 72px; position:relative; overflow:hidden; }
+.ae-hero::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(13,148,136,0.1) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.1) 1px,transparent 1px); background-size:72px 72px; mask-image:radial-gradient(ellipse 80% 80% at 100% 50%, black, transparent 70%); }
+.ae-hero-inner { position:relative; z-index:1; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+
+/* steps */
+.steps-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); margin-top:48px; }
+.step-card { background:#fff; padding:36px 32px; position:relative; padding-top:48px; }
+.step-card .step-n { position:absolute; top:20px; left:32px; font-family:var(--fd); font-size:11px; font-weight:800; color:var(--teal); letter-spacing:.1em; font-family:var(--fm); }
+.step-card h3 { font-family:var(--fd); font-size:16px; font-weight:700; color:var(--dark); margin-bottom:10px; }
+.step-card p { font-size:13.5px; color:var(--muted); line-height:1.7; }
+.step-pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+.step-card .time-badge { position:absolute; top:20px; right:24px; font-family:var(--fm); font-size:10px; letter-spacing:.06em; padding:3px 10px; background:var(--light); color:var(--teal); }
+
+/* services */
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:48px; }
+.svc-card { background:#fff; padding:36px 32px; border-top:3px solid transparent; transition:all .25s; }
+.svc-card:hover { background:var(--light); border-top-color:var(--teal); }
+.svc-card .ico { font-size:28px; margin-bottom:14px; display:block; }
+.svc-card h3 { font-family:var(--fd); font-size:16px; font-weight:700; color:var(--dark); margin-bottom:10px; }
+.svc-card p { font-size:13.5px; color:var(--muted); line-height:1.7; }
+.svc-card ul { margin-top:12px; padding-left:16px; display:flex; flex-direction:column; gap:5px; }
+.svc-card ul li { font-size:13px; color:var(--muted); }
+
+/* layout */
+.ae-layout { display:grid; grid-template-columns:1fr 340px; gap:56px; align-items:start; }
+.contact-box { background:var(--navy); padding:36px; position:sticky; top:80px; }
+.contact-box h4 { font-family:var(--fd); font-size:18px; font-weight:800; color:#fff; margin-bottom:8px; }
+.contact-box p { font-size:13px; color:rgba(255,255,255,.5); line-height:1.65; margin-bottom:20px; }
+.contact-box .field { margin-bottom:14px; }
+.contact-box .field label { font-family:var(--fm); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.4); display:block; margin-bottom:6px; }
+.contact-box .field input,
+.contact-box .field select,
+.contact-box .field textarea { width:100%; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); color:#fff; font-family:var(--fb); font-size:14px; padding:10px 14px; outline:none; transition:border-color .2s; }
+.contact-box .field input:focus,
+.contact-box .field select:focus,
+.contact-box .field textarea:focus { border-color:var(--teal3); }
+.contact-box .field select option { background:var(--navy); }
+.contact-box .field textarea { resize:vertical; min-height:80px; }
+.contact-box .submit { width:100%; background:var(--teal); color:#fff; font-family:var(--fd); font-weight:700; font-size:14px; padding:14px; border:none; cursor:pointer; transition:background .2s; margin-top:6px; }
+.contact-box .submit:hover { background:var(--teal3); }
+.contact-box .alt-contact { margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,.1); text-align:center; }
+.contact-box .alt-contact a { font-family:var(--fm); font-size:11px; letter-spacing:.06em; color:var(--teal3); text-decoration:none; }
+
+/* warnings */
+.warn-strip { background:rgba(198,40,40,.05); border-top:2px solid var(--red); padding:64px 52px; }
+.warn-strip .wrap { }
+.warn-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(198,40,40,.15); margin-top:40px; }
+.wc { background:#fff; padding:28px; }
+.wc .wi { font-size:18px; margin-bottom:12px; display:block; }
+.wc h4 { font-family:var(--fd); font-size:14px; font-weight:700; color:var(--dark); margin-bottom:8px; }
+.wc p { font-size:13px; color:var(--muted); line-height:1.65; }
+
+@media(max-width:900px){
+  .ae-hero-inner{grid-template-columns:1fr;}
+  .ae-layout{grid-template-columns:1fr;}
+  .contact-box{position:static;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .steps-grid{grid-template-columns:1fr;}
+  .warn-cards{grid-template-columns:1fr 1fr;}
+  .ae-hero{padding:90px 24px 56px;}
+  .warn-strip{padding:48px 24px;}
+}
+@media(max-width:560px){
+  .services-grid,.warn-cards{grid-template-columns:1fr;}
+}
+
+@media(max-width:560px){
+  .steps-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .warn-cards{grid-template-columns:1fr;}
+  .ae-hero{grid-template-columns:1fr;padding:90px 20px 48px;}
+  .ae-times{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="ae-hero">
+  <div class="ae-hero-inner">
+    <div>
+      <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span>Abrir Empresa</div>
+      <div class="badge-red" style="margin-bottom:18px;display:inline-block">NUO</div>
+      <h1 class="display" style="font-size:clamp(34px,4.5vw,62px)">Abre tu empresa<br><em>fintech en Perú</em></h1>
+      <p style="color:rgba(255,255,255,.5);font-size:15px;line-height:1.75;max-width:480px;margin-top:18px">NUO gestiona todo el proceso de softlanding: desde la constitución societaria y los poderes apostillados hasta el licenciamiento regulatorio y el compliance.</p>
+      <div style="display:flex;gap:14px;margin-top:36px;flex-wrap:wrap">
+        <a class="btn btn-teal" href="mailto:legal@nuo.lat">Hablar con un especialista</a>
+        <a class="btn btn-ghost" href="https://www.nuo.lat" target="_blank">nuo.lat →</a>
+      </div>
+    </div>
+    <div>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(94,234,212,.2);padding:32px">
+        <div style="font-family:var(--fm);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--teal3);margin-bottom:20px">Tiempo estimado por modelo</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+            <span style="font-size:13px;color:rgba(255,255,255,.65)">Lending / FX / Factoring</span>
+            <span style="font-family:var(--fd);font-weight:800;color:var(--teal3);font-size:16px">~30 días</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+            <span style="font-size:13px;color:rgba(255,255,255,.65)">Crowdfunding (FPF)</span>
+            <span style="font-family:var(--fd);font-weight:800;color:var(--teal3);font-size:16px">6–9 meses</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+            <span style="font-size:13px;color:rgba(255,255,255,.65)">Pagos / ETF (SBS)</span>
+            <span style="font-family:var(--fd);font-weight:800;color:var(--teal3);font-size:16px">12–18 meses</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0">
+            <span style="font-size:13px;color:rgba(255,255,255,.65)">EEDE (Dinero Electrónico)</span>
+            <span style="font-family:var(--fd);font-weight:800;color:var(--teal3);font-size:16px">18–24 meses</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="ae-layout">
+      <div>
+        <!-- PASOS -->
+        <div class="label reveal">Proceso de Constitución</div>
+        <h2 class="title reveal">7 pasos para operar legalmente en Perú</h2>
+        <p class="body-text reveal">Este proceso es la base para toda fintech, independientemente de la vertical. Lo que varía es el licenciamiento posterior.</p>
+        <div class="steps-grid reveal">
+          <div class="step-card"><div class="step-n">PASO 01</div><div class="time-badge">Virtual · 1-3 días</div><h3>Búsqueda y reserva de nombre</h3><p>Verificación de denominación ante SUNARP para evitar coincidencias con razones sociales existentes.</p><div class="step-pills"><span class="pill">SUNARP</span><span class="pill">Virtual</span></div></div>
+          <div class="step-card"><div class="step-n">PASO 02</div><div class="time-badge">1–2 semanas</div><h3>Minuta de constitución</h3><p>Si el accionista es extranjero: (i) poder apostillado a representante local, (ii) certificado de vigencia, (iii) certificado de incumbencia. Traducción juramentada obligatoria.</p><div class="step-pills"><span class="pill">Apostilla</span><span class="pill">Traducción juramentada</span></div></div>
+          <div class="step-card"><div class="step-n">PASO 03</div><div class="time-badge">Depende del modelo</div><h3>Abono de capital social</h3><p>Mínimo 25% en cuenta bancaria peruana. Para modelos regulados (EEDE: S/ 3,015,200 / FPF: S/ 352,000 / ETF: S/ 1,446,800).</p><div class="step-pills"><span class="pill">Banco local</span><span class="pill">Mín. 25%</span></div></div>
+          <div class="step-card"><div class="step-n">PASO 04</div><div class="time-badge">~2 semanas</div><h3>Escritura Pública e inscripción SUNARP</h3><p>El Notario eleva la minuta a Escritura Pública y la presenta a Registros Públicos. Plazo legal 7–10 días hábiles.</p><div class="step-pills"><span class="pill">Notaría</span><span class="pill">SUNARP</span></div></div>
+          <div class="step-card"><div class="step-n">PASO 05</div><div class="time-badge">3–5 días</div><h3>RUC y alta tributaria (SUNAT)</h3><p>Registro Único de Contribuyentes y Clave SOL para facturación electrónica. El representante legal debe estar domiciliado en Perú.</p><div class="step-pills"><span class="pill">SUNAT</span><span class="pill">Domicilio requerido</span></div></div>
+          <div class="step-card"><div class="step-n">PASO 06</div><div class="time-badge">30 días – 18 meses</div><h3>Licenciamiento sectorial</h3><p>Registro ante SBS/UIF (lending, FX, factoring) o proceso de autorización completo ante SBS, SMV o BCRP según la vertical.</p><div class="step-pills"><span class="pill">SBS / SMV / BCRP</span></div></div>
+          <div class="step-card" style="grid-column:1/-1"><div class="step-n">PASO 07</div><div class="time-badge">Previo a operar</div><h3>Implementación SPLAFT y Protección de Datos</h3><p>Designación del Oficial de Cumplimiento, diseño e implementación del Manual de Prevención, procedimientos KYC/KYB, y registro de bancos de datos ante la ANPD (Ley N° 29733 y DS N° 016-2024-JUS). Obligatorio antes del inicio de operaciones comerciales.</p><div class="step-pills"><span class="pill">UIF-Perú</span><span class="pill">ANPD</span><span class="pill">KYC / KYB</span><span class="pill">Manual PLAFT</span></div></div>
+        </div>
+
+        <!-- SERVICIOS NUO -->
+        <div class="label reveal" style="margin-top:72px">Servicios de NUO</div>
+        <h2 class="title reveal">Qué hace NUO por tu empresa</h2>
+        <p class="body-text reveal">NUO es la infraestructura legal y digital que conecta a empresas internacionales con el ecosistema regulatorio latinoamericano.</p>
+        <div class="services-grid reveal">
+          <div class="svc-card"><span class="ico">⚡</span><h3>Firma Digital Certificada</h3><p>Infraestructura de firma electrónica avanzada con valor legal en Perú y la región. Integrable via API en tu plataforma fintech.</p><ul><li>Firma de contratos de préstamo</li><li>Documentación societaria digital</li><li>Integrable en flujos de onboarding</li></ul></div>
+          <div class="svc-card"><span class="ico">🔍</span><h3>Validación Biométrica</h3><p>Onboarding digital con verificación de identidad biométrica y facial. Compatible con los requisitos KYC/KYB de SBS y UIF-Perú.</p><ul><li>Verificación facial anti-spoofing</li><li>Validación de documento de identidad</li><li>Compatible con regulación AML</li></ul></div>
+          <div class="svc-card"><span class="ico">🏗</span><h3>Estructuración Legal y Societaria</h3><p>Constitución de S.A.C. o S.A., gestión de poderes apostillados, representación legal local y registro ante SUNARP y SUNAT.</p><ul><li>S.A.C. para modelos no regulados</li><li>S.A. para modelos con licencia</li><li>Poderes apostillados del extranjero</li></ul></div>
+          <div class="svc-card"><span class="ico">🛡</span><h3>Compliance y SPLAFT</h3><p>Diseño e implementación del Sistema de Prevención de Lavado de Activos, Oficial de Cumplimiento y registro ante UIF-Perú.</p><ul><li>Manual de Prevención PLAFT</li><li>Matrices de riesgo AML</li><li>Reporte de operaciones sospechosas</li></ul></div>
+          <div class="svc-card"><span class="ico">📋</span><h3>Gestión de Licencias</h3><p>Acompañamiento completo en procesos ante SBS, SMV y BCRP. Desde el registro simplificado en 30 días hasta autorizaciones de 18 meses.</p><ul><li>Expedientes ETF, EEDE, FPF</li><li>Registro SBS (lending, FX, factoring)</li><li>Inscripción PSAV ante UIF</li></ul></div>
+          <div class="svc-card"><span class="ico">🌎</span><h3>Expansión Regional LatAm</h3><p>Softlanding replicable en México, Colombia y otros mercados. La misma metodología adaptada a cada marco regulatorio local.</p><ul><li>Análisis regulatorio comparado</li><li>Constitución en múltiples países</li><li>Guías de mercado especializadas</li></ul></div>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div>
+        <div class="contact-box reveal">
+          <h4>Hablemos</h4>
+          <p>Cuéntanos tu modelo de negocio y la vertical que te interesa. Un especialista de NUO te responderá en menos de 24 horas.</p>
+          <div class="field"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="field"><label>Empresa / Startup</label><input type="text" placeholder="Nombre de tu empresa"></div>
+          <div class="field"><label>Email</label><input type="email" placeholder="tu@empresa.com"></div>
+          <div class="field"><label>País de origen</label><input type="text" placeholder="Ej. Chile, Argentina, España..."></div>
+          <div class="field">
+            <label>Vertical de interés</label>
+            <select>
+              <option value="">Selecciona una vertical</option>
+              <option>Pagos y Transferencias (ETF)</option>
+              <option>Préstamos / Lending</option>
+              <option>Cambio de Divisas (FX)</option>
+              <option>Factoring Digital</option>
+              <option>Activos Virtuales (PSAV)</option>
+              <option>Crowdfunding (FPF)</option>
+              <option>FaaS / BaaS</option>
+              <option>Leasing</option>
+              <option>No sé aún / necesito orientación</option>
+            </select>
+          </div>
+          <div class="field"><label>Mensaje (opcional)</label><textarea placeholder="Cuéntanos brevemente tu modelo de negocio..."></textarea></div>
+          <button class="submit" onclick="handleSubmit()">Enviar consulta →</button>
+          <div class="alt-contact">
+            <a href="mailto:legal@nuo.lat">O escríbenos directamente a legal@nuo.lat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WARNINGS -->
+<div class="warn-strip">
+  <div class="wrap">
+    <div class="label" style="color:var(--red)" class="reveal"><span style="width:20px;height:2px;background:var(--red);display:inline-block;margin-right:12px"></span>Riesgos a tener en cuenta</div>
+    <h2 class="title reveal">Lo que no puedes ignorar al entrar al mercado peruano</h2>
+    <div class="warn-cards reveal">
+      <div class="wc"><span class="wi">🔴</span><h4>De-risking bancario</h4><p>Los bancos cierran cuentas de casas de cambio, cripto y prestamistas bajo políticas AML. Un SPLAFT robusto y Oficial de Cumplimiento registrado son condición previa.</p></div>
+      <div class="wc"><span class="wi">🔴</span><h4>IGV sobre intereses (Lending)</h4><p>Las fintechs de préstamos no reguladas por la Ley N° 26702 pagan IGV (18%) sobre intereses cobrados. Los bancos no. Impacta estructuralmente el pricing y el P&L.</p></div>
+      <div class="wc"><span class="wi">🔴</span><h4>Nuevo perímetro BCRP (Pagos)</h4><p>Con la Circular N° 0022-2025-BCRP (vigente abril 2026), pasarelas y adquirentes pueden requerir autorización previa y capital mínimo de S/ 600,000.</p></div>
+      <div class="wc"><span class="wi">🔴</span><h4>Leasing mal estructurado</h4><p>Un contrato mal redactado puede ser recalificado por la SBS o jueces como "crédito encubierto", activando la Ley General del Sistema Financiero.</p></div>
+      <div class="wc"><span class="wi">🔴</span><h4>Licencia municipal obligatoria</h4><p>Aunque la operación sea en la nube, los registros ante SBS exigen indirectamente una licencia municipal. En la práctica: al menos un espacio de coworking físico.</p></div>
+      <div class="wc"><span class="wi">🔴</span><h4>Travel Rule Cripto (julio 2026)</h4><p>Los PSAV deben implementar la Travel Rule: transmisión de identidad de ordenante y beneficiario en cada transferencia de activos virtuales. Desafío tecnológico profundo.</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="assets/components.js"></script>
+<script src="assets/main.js"></script>
+<script>
+function handleSubmit() {
+  alert('Gracias por tu mensaje. Un especialista de NUO te contactará en menos de 24 horas.\n\nTambién puedes escribirnos directamente a legal@nuo.lat');
+}
+</script>
+</body>
+</html>

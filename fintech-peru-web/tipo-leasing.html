@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leasing (Arrendamiento Financiero y Operativo) | Tipos de Fintech Perú 2026</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.v-hero { background:var(--navy); padding:100px 52px 72px; position:relative; overflow:hidden; }
+.v-hero::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(13,148,136,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.08) 1px,transparent 1px); background-size:72px 72px; }
+.v-hero .inner { position:relative; z-index:1; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.v-hero-stat { background:rgba(255,255,255,.05); border:1px solid rgba(94,234,212,.2); padding:32px; }
+.v-hero-stat .row { display:flex; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.v-hero-stat .row:last-child { border-bottom:none; }
+.v-hero-stat .k { font-family:var(--fm); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.3); width:120px; flex-shrink:0; }
+.v-hero-stat .v { font-size:14px; color:rgba(255,255,255,.7); line-height:1.55; }
+.v-hero-stat .v strong { color:#fff; }
+.v-hero-stat .v .hi { color:var(--teal3); font-family:var(--fm); font-size:15px; }
+
+.content-with-sidebar { display:grid; grid-template-columns:1fr 320px; gap:56px; align-items:start; }
+.sidebar-box { background:var(--navy); padding:32px; position:sticky; top:80px; }
+.sidebar-box h4 { font-family:var(--fd); font-size:15px; font-weight:700; color:#fff; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.1); }
+.sidebar-box p { font-size:13px; color:rgba(255,255,255,.5); line-height:1.65; margin-bottom:16px; }
+.sidebar-box .svc { display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.sidebar-box .svc:last-child { border-bottom:none; }
+.sidebar-box .svc .ico { font-size:16px; flex-shrink:0; }
+.sidebar-box .svc h5 { font-family:var(--fd); font-size:13px; font-weight:700; color:#fff; margin-bottom:3px; }
+.sidebar-box .svc p { font-size:12px; color:rgba(255,255,255,.4); margin-bottom:0; }
+
+.reg-box { background:var(--navy); padding:48px; margin-bottom:2px; }
+.reg-box h3 { font-family:var(--fd); font-size:20px; font-weight:800; color:#fff; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.1); }
+
+/* 3-model toggle */
+.model-toggle { display:flex; gap:2px; margin-top:40px; }
+.mt-btn { flex:1; padding:13px 10px; background:var(--bg); border:1px solid var(--border); font-family:var(--fd); font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; transition:all .2s; text-align:center; line-height:1.3; }
+.mt-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+.model-panel { display:none; }
+.model-panel.active { display:block; }
+
+/* uso cards */
+.uso-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:48px; }
+.uso-card { background:#fff; padding:28px; border-top:3px solid var(--teal); transition:background .22s; }
+.uso-card:hover { background:var(--light); }
+.uso-icon { font-size:24px; margin-bottom:12px; display:block; }
+.uso-card h4 { font-family:var(--fd); font-size:15px; font-weight:700; color:var(--dark); margin-bottom:8px; }
+.uso-card p { font-size:13px; color:var(--muted); line-height:1.65; }
+
+/* distinction cards */
+.dist-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:40px; }
+.dist-card { background:#fff; padding:32px 28px; }
+.dist-card.operativo { border-top:4px solid #059669; }
+.dist-card.nosuperv { border-top:4px solid var(--teal); }
+.dist-card.regulado { border-top:4px solid #dc2626; }
+.dist-badge { display:inline-block; font-family:var(--fm); font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:3px 10px; border-radius:2px; margin-bottom:12px; }
+.db-green { background:#d1fae5; color:#065f46; }
+.db-teal { background:var(--light); color:var(--teal2); }
+.db-red { background:#fee2e2; color:#991b1b; }
+.dist-card h4 { font-family:var(--fd); font-size:16px; font-weight:700; color:var(--dark); margin-bottom:10px; }
+.dist-card ul { display:flex; flex-direction:column; gap:8px; padding-left:0; list-style:none; }
+.dist-card ul li { font-size:13px; color:var(--text); line-height:1.6; padding-left:18px; position:relative; }
+.dist-card.operativo ul li::before { content:'✓'; position:absolute; left:0; color:#059669; font-weight:700; }
+.dist-card.nosuperv ul li::before { content:'→'; position:absolute; left:0; color:var(--teal); font-weight:700; }
+.dist-card.regulado ul li::before { content:'!'; position:absolute; left:0; color:#dc2626; font-weight:700; }
+
+.vert-nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-top:1px solid var(--border); }
+.vert-nav a { font-family:var(--fm); font-size:12px; letter-spacing:.05em; color:var(--teal); text-decoration:none; }
+
+@media(max-width:900px){
+  .v-hero .inner { grid-template-columns:1fr; }
+  .v-hero-stat { display:none; }
+  .content-with-sidebar { grid-template-columns:1fr; }
+  .sidebar-box { position:static; }
+  .dist-grid { grid-template-columns:1fr; }
+  .uso-grid { grid-template-columns:1fr 1fr; }
+  .v-hero { padding:90px 24px 56px; }
+  .model-toggle { flex-direction:column; }
+}
+@media(max-width:560px){
+  .uso-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<div class="v-hero">
+  <div class="inner">
+    <div>
+      <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span><a href="tipos-fintech.html">Tipos de Fintech</a><span>›</span>Leasing</div>
+      <div class="label label-light">Vertical · Financiamiento de Activos</div>
+      <h1 class="display" style="font-size:clamp(30px,4.5vw,58px)">Leasing<br><em>Arrendamiento</em><br><em>Financiero y Operativo</em></h1>
+      <p style="color:rgba(255,255,255,.5);font-size:15px;line-height:1.75;max-width:480px;margin-top:18px">Modelos de financiamiento de activos mediante estructuras operativas o financieras, con bajo nivel de regulación cuando se utilizan fondos propios.</p>
+    </div>
+    <div class="v-hero-stat">
+      <div class="row"><div class="k">Tiempo</div><div class="v"><strong>Inmediato</strong> (operativo) · <strong>~30 días hábiles</strong> (registro SBS financiero)</div></div>
+      <div class="row"><div class="k">Capital mínimo</div><div class="v"><span class="hi">Sin mínimo</span> en modelos no supervisados</div></div>
+      <div class="row"><div class="k">Autoridad</div><div class="v">SBS (registro) · UIF-Perú (SPLAFT)</div></div>
+      <div class="row"><div class="k">Regulación</div><div class="v">Código Civil · Ley N° 26702 (si capta del público) · Resolución SBS N° 4358-2015</div></div>
+      <div class="row"><div class="k">Mercado</div><div class="v">B2B · B2C</div></div>
+      <div class="row"><div class="k">⚠ Riesgo clave</div><div class="v" style="color:#ef9a9a">Mala estructuración puede ser recalificada como crédito encubierto por la SBS</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="content-with-sidebar">
+      <div>
+
+        <!-- DESCRIPCIÓN -->
+        <div class="label reveal">Descripción del Modelo</div>
+        <h2 class="title reveal">Financiamiento de activos: tres estructuras, tres niveles regulatorios</h2>
+        <p class="body-text reveal">El leasing o arrendamiento permite a empresas y personas acceder al uso de activos (vehículos, equipos tecnológicos, maquinaria) sin necesidad de adquirirlos directamente. En Perú, la carga regulatoria varía de forma significativa según la estructura elegida: desde modelos completamente libres de supervisión financiera hasta esquemas que activan la Ley General del Sistema Financiero.</p>
+        <p class="body-text reveal" style="margin-top:12px">La distinción más crítica para una fintech que ingresa a esta vertical es determinar con precisión qué tipo de estructura aplica a su modelo, ya que una redacción contractual imprecisa puede derivar en que la SBS o un juez lo recalifiquen como otorgamiento de crédito encubierto, con consecuencias regulatorias severas.</p>
+
+        <!-- DISTINCIÓN CLAVE -->
+        <div class="label reveal" style="margin-top:64px">Distinción clave — Las tres estructuras</div>
+        <h2 class="title reveal">¿Qué estructura aplica a tu modelo?</h2>
+        <p class="body-text reveal">La elección de la estructura determina si necesitas licencia, registro o ningún trámite regulatorio previo. Conocer la diferencia antes de redactar los contratos es indispensable.</p>
+
+        <div class="dist-grid reveal">
+          <div class="dist-card operativo">
+            <div class="dist-badge db-green">A — Leasing Operativo</div>
+            <h4>No regulado financieramente</h4>
+            <ul>
+              <li>No constituye intermediación financiera</li>
+              <li>No requiere licencia ni registro ante la SBS</li>
+              <li>Se rige exclusivamente por el Código Civil y normatividad comercial</li>
+              <li>Puede iniciar operaciones de forma inmediata tras la constitución societaria</li>
+              <li>El arrendatario no tiene opción de compra al final del contrato</li>
+              <li>El riesgo de obsolescencia del activo recae sobre el arrendador</li>
+            </ul>
+          </div>
+          <div class="dist-card nosuperv">
+            <div class="dist-badge db-teal">B — Arrend. Financiero no supervisado</div>
+            <h4>Registro SBS obligatorio</h4>
+            <ul>
+              <li>El contrato incluye una opción de compra al final del plazo</li>
+              <li>Opera con fondos propios o líneas de crédito privadas (no captación del público)</li>
+              <li>Requiere inscripción en el Registro SBS de Empresas de Arrendamiento Financiero</li>
+              <li>No requiere capital mínimo regulatorio</li>
+              <li>Reportes trimestrales y semestrales obligatorios ante la SBS</li>
+              <li>Implementación de SPLAFT y designación de Oficial de Cumplimiento ante UIF-Perú</li>
+            </ul>
+          </div>
+          <div class="dist-card regulado">
+            <div class="dist-badge db-red">C — Arrend. Financiero regulado</div>
+            <h4>Licencia SBS completa</h4>
+            <ul>
+              <li>Aplica cuando la empresa capta recursos del público general para financiar los activos</li>
+              <li>Activa la Ley N° 26702 (Ley General del Sistema Financiero)</li>
+              <li>Requiere licencia de funcionamiento plena como Empresa Especializada ante la SBS</li>
+              <li>Capital mínimo exigido: aproximadamente S/ 5,425,600 (actualizable)</li>
+              <li>Supervisión prudencial integral: ratios de capital, encaje, provisiones</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- MODELOS POR SELECTOR -->
+        <div class="label reveal" style="margin-top:64px">Marco Regulatorio</div>
+        <h2 class="title reveal">Requisitos según la estructura elegida</h2>
+        <div class="model-toggle reveal">
+          <div class="mt-btn active" onclick="switchModel('operativo',this)">A — Leasing Operativo</div>
+          <div class="mt-btn" onclick="switchModel('nosuperv',this)">B — Arrend. Financiero no supervisado</div>
+          <div class="mt-btn" onclick="switchModel('regulado',this)">C — Arrend. Financiero regulado</div>
+        </div>
+
+        <div class="model-panel active" id="model-operativo" style="margin-top:2px">
+          <div class="reg-box">
+            <h3>Leasing Operativo — Sin regulación financiera ✓</h3>
+            <table class="reg-table">
+              <tr><td>Licencia</td><td><span class="hi">No requiere</span> — no es actividad financiera regulada</td></tr>
+              <tr><td>Registro</td><td>No requiere registro previo ante ninguna autoridad financiera</td></tr>
+              <tr><td>Estructura societaria</td><td>S.A.C. es suficiente — no requiere Directorio obligatorio</td></tr>
+              <tr><td>Capital mínimo</td><td><span class="hi">Sin mínimo regulatorio</span></td></tr>
+              <tr><td>Tiempo de inicio</td><td><strong>Inmediato</strong> tras la constitución societaria y obtención del RUC</td></tr>
+              <tr><td>Autoridad</td><td>Ninguna de forma directa para la actividad financiera. ANPD para protección de datos.</td></tr>
+              <tr><td>Régimen legal</td><td>Código Civil peruano y normatividad comercial aplicable</td></tr>
+              <tr><td>Característica clave</td><td>El contrato <strong>no incluye opción de compra</strong> al finalizar el plazo. El riesgo del activo permanece en el arrendador.</td></tr>
+            </table>
+          </div>
+          <div class="alert-teal" style="margin-top:2px">✓ <strong>Modelo recomendado para nuevos entrantes.</strong> Permite iniciar operaciones de forma inmediata sin carga regulatoria financiera. Ideal para leasing vehicular, tecnológico y de equipos para MYPEs.</div>
+        </div>
+
+        <div class="model-panel" id="model-nosuperv" style="margin-top:2px">
+          <div class="reg-box">
+            <h3>Arrendamiento Financiero no supervisado — Registro SBS</h3>
+            <table class="reg-table">
+              <tr><td>Licencia</td><td>No requiere licencia financiera. Sí requiere <strong>inscripción en el Registro SBS</strong> de Empresas de Arrendamiento Financiero no comprendidas en la Ley General</td></tr>
+              <tr><td>Estructura societaria</td><td>Constitución de sociedad en Perú (S.A.C. o S.A.)</td></tr>
+              <tr><td>Capital mínimo</td><td><span class="hi">Sin mínimo regulatorio</span> para este régimen simplificado</td></tr>
+              <tr><td>Tiempo</td><td><strong>~30 días hábiles</strong> para obtener la constancia de inscripción SBS</td></tr>
+              <tr><td>Autoridad</td><td>SBS (registro y supervisión AML) · UIF-Perú (SPLAFT)</td></tr>
+              <tr><td>Reportes SBS</td><td>Saldo contable trimestral (Anexo A físico y digital) · Estados financieros semestrales · Notificación de cambios accionarios superiores al 3%</td></tr>
+              <tr><td>SPLAFT</td><td>Oficial de Cumplimiento designado ante UIF-Perú · Manual de Prevención PLAFT · Reporte de Operaciones Sospechosas (ROS)</td></tr>
+              <tr><td>Financiamiento</td><td>Opera con <strong>fondos propios o líneas de crédito privadas</strong> — no puede captar recursos del público</td></tr>
+              <tr><td>Marco legal</td><td>Resolución SBS N° 4358-2015 · Ley N° 29733 (Datos Personales)</td></tr>
+            </table>
+          </div>
+          <div class="alert-teal" style="margin-top:2px">→ Este es el modelo más frecuente para fintechs de leasing tecnológico y vehicular con capital propio o fondeo privado.</div>
+        </div>
+
+        <div class="model-panel" id="model-regulado" style="margin-top:2px">
+          <div class="reg-box">
+            <h3>Arrendamiento Financiero con captación del público ⚠</h3>
+            <table class="reg-table">
+              <tr><td>Licencia</td><td>Licencia de funcionamiento plena ante la SBS como <strong>Empresa Especializada o de Operaciones Múltiples</strong></td></tr>
+              <tr><td>Estructura societaria</td><td><strong>S.A. obligatoria</strong> con Directorio calificado e idóneo</td></tr>
+              <tr><td>Capital mínimo</td><td class="warn-text">Aproximadamente <span class="hi" style="color:#ef9a9a">S/ 5,425,600</span> (actualizable por la SBS)</td></tr>
+              <tr><td>Tiempo</td><td><strong>18–36 meses</strong> — proceso de autorización exhaustivo en dos fases</td></tr>
+              <tr><td>Supervisión</td><td>Supervisión prudencial integral: ratios de capital, encaje, provisiones, auditoría externa obligatoria</td></tr>
+              <tr><td>Activa</td><td>Ley N° 26702 — Ley General del Sistema Financiero y del Sistema de Seguros</td></tr>
+              <tr><td>⚠ Alerta</td><td class="warn-text">Captar fondos del público sin licencia configura el delito de intermediación financiera ilegal</td></tr>
+            </table>
+          </div>
+          <div class="alert-red" style="margin-top:2px">⚠ Este modelo no es recomendado para el proceso inicial de softlanding. Evaluar primero los modelos A o B y considerar la captación solo en una fase avanzada de maduración.</div>
+        </div>
+
+        <!-- RIESGO REGULATORIO -->
+        <div class="label reveal" style="margin-top:64px;color:#dc2626">
+          <span style="width:20px;height:2px;background:#dc2626;display:inline-block"></span>
+          Riesgo Regulatorio Crítico
+        </div>
+        <h2 class="title reveal">La trampa del leasing mal estructurado</h2>
+        <p class="body-text reveal">Este es el riesgo más frecuente en esta vertical y el que puede tener consecuencias más graves para una fintech que ingresa al mercado peruano sin asesoría especializada.</p>
+
+        <div style="background:#fee2e2;border-left:4px solid #dc2626;padding:24px 28px;margin-top:24px" class="reveal">
+          <p style="font-family:var(--fd);font-size:16px;font-weight:700;color:#991b1b;margin-bottom:10px">⚠ Advertencia regulatoria</p>
+          <p style="font-size:14px;color:#7f1d1d;line-height:1.75">Una mala estructuración contractual puede ser considerada como <strong>crédito encubierto</strong> por la SBS o los jueces peruanos. Si el contrato incluye una opción de compra con riesgo crediticio y financiero trasladado al arrendatario, pero la empresa no está inscrita en el Registro SBS correspondiente ni cuenta con licencia financiera, se activa la Ley N° 26702 con todas sus consecuencias regulatorias y penales.</p>
+        </div>
+
+        <div class="grid-2 reveal" style="margin-top:24px">
+          <div style="background:#fff;padding:24px 22px;border:1px solid var(--border);border-top:3px solid #dc2626">
+            <h4 style="font-family:var(--fd);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px">Señales que generan recalificación</h4>
+            <ul style="display:flex;flex-direction:column;gap:7px;padding-left:0;list-style:none">
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#dc2626">✗</span>Contrato que transfiere todos los riesgos y beneficios del activo al arrendatario</li>
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#dc2626">✗</span>Opción de compra a precio simbólico o nominal al final del plazo</li>
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#dc2626">✗</span>Plazo del contrato que cubre la mayor parte de la vida útil del activo</li>
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#dc2626">✗</span>Cuotas que cubren sustancialmente el valor total del activo más intereses</li>
+            </ul>
+          </div>
+          <div style="background:#fff;padding:24px 22px;border:1px solid var(--border);border-top:3px solid #059669">
+            <h4 style="font-family:var(--fd);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px">Cómo estructurar correctamente</h4>
+            <ul style="display:flex;flex-direction:column;gap:7px;padding-left:0;list-style:none">
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#059669">✓</span>Diferenciar con precisión en los T&C si es operativo o financiero</li>
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#059669">✓</span>Si hay opción de compra: inscribirse en el Registro SBS antes de operar</li>
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#059669">✓</span>Financiar siempre con fondos propios o líneas privadas, nunca con captación del público</li>
+              <li style="font-size:13px;color:var(--muted);padding-left:16px;position:relative"><span style="position:absolute;left:0;color:#059669">✓</span>Contar con revisión legal especializada antes de lanzar los contratos al mercado</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- REQUISITOS -->
+        <div class="label reveal" style="margin-top:64px">Requisitos de Operación</div>
+        <h2 class="title reveal">Lo que necesitas para operar</h2>
+
+        <div class="reg-box reveal" style="margin-top:32px">
+          <h3>Modelo ágil — Arrendamiento Financiero no supervisado (Registro SBS)</h3>
+          <table class="reg-table">
+            <tr><td>01</td><td><strong>Constitución societaria en Perú</strong> — S.A.C. o S.A. inscrita ante SUNARP con RUC activo en SUNAT</td></tr>
+            <tr><td>02</td><td><strong>Inscripción en el Registro SBS</strong> de Empresas de Arrendamiento Financiero no comprendidas en la Ley General (previo al inicio de operaciones)</td></tr>
+            <tr><td>03</td><td><strong>Remisión trimestral a la SBS</strong> del saldo contable de operaciones de arrendamiento financiero (Anexo A en formato físico y digital)</td></tr>
+            <tr><td>04</td><td><strong>Remisión semestral</strong> de estados financieros a la SBS</td></tr>
+            <tr><td>05</td><td><strong>Sistema PLAFT</strong> — Oficial de Cumplimiento designado ante UIF-Perú, Manual de Prevención y Reporte de Operaciones Sospechosas (ROS)</td></tr>
+            <tr><td>06</td><td><strong>Notificación a la SBS</strong> de cambios en la estructura accionaria superiores al 3%</td></tr>
+          </table>
+        </div>
+
+        <!-- EJEMPLOS DE USO -->
+        <div class="label reveal" style="margin-top:64px">Ejemplos de Uso</div>
+        <h2 class="title reveal">Casos de aplicación en el mercado peruano</h2>
+        <div class="uso-grid reveal">
+          <div class="uso-card">
+            <span class="uso-icon">🚗</span>
+            <h4>Leasing vehicular</h4>
+            <p>Financiamiento de vehículos para conductores de aplicativos (ride-hailing) y empresas de logística. Alta demanda en el segmento de delivery y transporte de carga liviana. Modelo predominantemente operativo o financiero con fondos propios.</p>
+          </div>
+          <div class="uso-card">
+            <span class="uso-icon">💻</span>
+            <h4>Leasing de equipos tecnológicos</h4>
+            <p>Arrendamiento de laptops, servidores y equipos médicos para MYPEs y clínicas privadas que no pueden o no quieren inmovilizar capital en activos fijos. Permite actualizar equipos al final del contrato sin costo de obsolescencia.</p>
+          </div>
+          <div class="uso-card">
+            <span class="uso-icon">🏭</span>
+            <h4>Leasing para MYPEs</h4>
+            <p>Acceso a maquinaria industrial, equipos de producción o activos especializados para micro y pequeñas empresas que no califican para crédito bancario tradicional. El leasing operativo no requiere historial crediticio formal del arrendatario.</p>
+          </div>
+        </div>
+
+        <!-- TIEMPOS -->
+        <div class="label reveal" style="margin-top:64px">Tiempos de Entrada al Mercado</div>
+        <h2 class="title reveal">¿Cuánto tarda cada modelo?</h2>
+
+        <div class="grid-3 reveal" style="margin-top:32px">
+          <div style="background:var(--light);padding:28px 24px">
+            <div style="font-family:var(--fd);font-size:28px;font-weight:800;color:var(--teal);line-height:1">Inmediato</div>
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px">Leasing Operativo</div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55">No requiere autorización previa. Puede iniciar tras la constitución societaria y obtención del RUC.</p>
+          </div>
+          <div style="background:var(--light);padding:28px 24px">
+            <div style="font-family:var(--fd);font-size:28px;font-weight:800;color:var(--teal);line-height:1">~30 días</div>
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px">Registro SBS (Arrend. Financiero)</div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55">Evaluación y obtención de la constancia de inscripción ante la SBS. Plazo en días hábiles.</p>
+          </div>
+          <div style="background:#fee2e2;padding:28px 24px">
+            <div style="font-family:var(--fd);font-size:28px;font-weight:800;color:#dc2626;line-height:1">18–36 meses</div>
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px">Licencia plena (captación pública)</div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55">Proceso de autorización en dos fases ante la SBS. No recomendado para el ingreso inicial al mercado.</p>
+          </div>
+        </div>
+
+        <div class="vert-nav reveal">
+          <a href="tipos-fintech.html">← Todos los tipos de fintech</a>
+          <a href="tipo-pagos.html">Pagos y Transferencias →</a>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div>
+        <div class="sidebar-box reveal">
+          <h4>¿Quieres operar en esta vertical?</h4>
+          <p>NUO acompaña la estructuración legal del modelo, la inscripción en el Registro SBS y la implementación del SPLAFT para fintechs de leasing que ingresan al mercado peruano.</p>
+          <a class="btn btn-teal" href="abrir-empresa.html" style="width:100%;text-align:center;display:block;margin-bottom:12px">Abrir mi empresa →</a>
+          <a class="btn btn-outline" href="mailto:legal@nuo.lat" style="width:100%;text-align:center;display:block;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:13px 28px;font-family:var(--fd);font-weight:600;font-size:14px;text-decoration:none">Consulta gratuita</a>
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)">
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px">Servicios NUO para esta vertical</div>
+            <div class="svc"><div class="ico">🏗</div><div><h5>Estructuración contractual</h5><p>Diferenciación operativo vs. financiero</p></div></div>
+            <div class="svc"><div class="ico">📋</div><div><h5>Registro SBS</h5><p>Inscripción y reportes periódicos</p></div></div>
+            <div class="svc"><div class="ico">🛡</div><div><h5>SPLAFT completo</h5><p>Oficial de Cumplimiento + UIF-Perú</p></div></div>
+            <div class="svc"><div class="ico">⚖</div><div><h5>Revisión de contratos</h5><p>Prevención de recalificación regulatoria</p></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="assets/components.js"></script>
+<script src="assets/main.js"></script>
+<script>
+function switchModel(id, btn) {
+  document.querySelectorAll('.model-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mt-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('model-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

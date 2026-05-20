@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipos de Fintech Perú 2026 | Àlaya Capital × NUO</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.filter-bar { display:flex; gap:8px; margin-top:40px; flex-wrap:wrap; }
+.filter-btn { font-family:var(--fm); font-size:11px; letter-spacing:.06em; padding:7px 16px; border:1px solid var(--border); background:#fff; color:var(--muted); cursor:pointer; transition:all .2s; }
+.filter-btn:hover,.filter-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+
+.vert-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:40px; }
+.vert-card { background:#fff; padding:36px 32px; border-top:3px solid transparent; transition:all .25s; position:relative; overflow:hidden; }
+.vert-card:hover { background:var(--light); border-top-color:var(--teal); }
+.vert-card .pct { font-family:var(--fd); font-size:42px; font-weight:800; color:var(--teal); letter-spacing:-.03em; line-height:1; margin-bottom:10px; }
+.vert-card h3 { font-family:var(--fd); font-size:17px; font-weight:700; color:var(--dark); margin-bottom:10px; }
+.vert-card p { font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:16px; }
+.vert-card .meta { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.vert-card .link-row { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:16px; border-top:1px solid var(--border); }
+.vert-card .link-row a { font-family:var(--fm); font-size:11px; letter-spacing:.06em; color:var(--teal); text-decoration:none; }
+.vert-card .link-row .capital { font-family:var(--fm); font-size:11px; color:var(--muted); }
+.vert-card[data-type="b2c"] .pct { color:var(--teal2); }
+.vert-card[data-type="b2b"] .pct { color:#2e7d32; }
+.vert-card[data-type="b2c"][data-type="b2b"] .pct { color:#6a1b9a; }
+
+/* Sandbox preview panel */
+.sandbox-cta-bar { background:var(--navy); padding:48px 52px; display:flex; align-items:center; justify-content:space-between; gap:40px; }
+.sandbox-cta-bar h3 { font-family:var(--fd); font-size:22px; font-weight:800; color:#fff; margin-bottom:8px; }
+.sandbox-cta-bar p { color:rgba(255,255,255,.5); font-size:14px; max-width:500px; }
+
+@media(max-width:900px){
+  .vert-grid{grid-template-columns:1fr 1fr;}
+  .sandbox-cta-bar{flex-direction:column;text-align:center;padding:40px 24px;}
+}
+@media(max-width:560px){.vert-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <div class="inner">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span>Tipos de Fintech</div>
+    <div class="label label-light">02 — Tipos de Fintech</div>
+    <h1 class="display" style="font-size:clamp(36px,5vw,64px)">8 tipos de fintech.<br><em>Un ecosistema en maduración.</em></h1>
+    <p style="color:rgba(255,255,255,.5);font-size:16px;line-height:1.75;max-width:560px;margin-top:20px">más de 200 fintechs activas en Perú a mediados de 2024. 44.2% de origen extranjero. El mercado muestra una división equilibrada: 50% B2C y 50% B2B.</p>
+  </div>
+</div>
+
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="label reveal">Filtrar por modelo</div>
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" onclick="filterVert('all',this)">Todas</button>
+      <button class="filter-btn" onclick="filterVert('b2c',this)">B2C</button>
+      <button class="filter-btn" onclick="filterVert('b2b',this)">B2B</button>
+      <button class="filter-btn" onclick="filterVert('regulada',this)">Actividad Regulada</button>
+      <button class="filter-btn" onclick="filterVert('simple',this)">Registro Simple</button>
+    </div>
+
+    <div class="vert-grid reveal">
+
+      <div class="vert-card" data-type="b2c b2b" data-reg="regulada">
+        <div class="pct">25%</div>
+        <h3>Pagos y Transferencias</h3>
+        <p>La vertical más grande y dinámica. Incluye pasarelas, adquirentes, billeteras digitales y remesas. Impulsada por e-commerce e interoperabilidad obligatoria del BCRP.</p>
+        <div class="meta">
+          <span class="tag">~60 empresas</span>
+          <span class="badge-blue">Regulada SBS/BCRP</span>
+          <span class="tag">B2C · B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-pagos.html">Ver detalle regulatorio →</a>
+          <span class="capital">Capital: PEN 600K–1.4M</span>
+        </div>
+      </div>
+
+      <div class="vert-card" data-type="b2c b2b" data-reg="simple">
+        <div class="pct">23%</div>
+        <h3>Préstamos / Lending</h3>
+        <p>Plataformas 100% digitales con scoring alternativo para MYPEs y consumidores no bancarizados. Si opera con capital propio, el registro es simple y rápido.</p>
+        <div class="meta">
+          <span class="tag">~54 empresas</span>
+          <span class="badge-blue">Registro SBS (~30d)</span>
+          <span class="tag">B2C · B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-lending.html">Ver detalle regulatorio →</a>
+          <span class="capital">Capital: sin mínimo (fondos propios)</span>
+        </div>
+      </div>
+
+      <div class="vert-card" data-type="b2b" data-reg="simple">
+        <div class="pct">12%</div>
+        <h3>Gestión Financiera Empresarial</h3>
+        <p>Digitalización y automatización de procesos administrativos, cobranza y contabilidad. Especialmente relevante por la alta densidad de MYPEs en Perú.</p>
+        <div class="meta">
+          <span class="tag">~29 empresas</span>
+          <span class="tag">Sin licencia financiera</span>
+          <span class="tag">B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-gestion.html">Ver detalle →</a>
+          <span class="capital">Capital: sin mínimo</span>
+        </div>
+      </div>
+
+      <div class="vert-card" data-type="b2c b2b" data-reg="simple">
+        <div class="pct">11%</div>
+        <h3>Cambio de Divisas (FX)</h3>
+        <p>Vertical estratégica por la economía bimonetaria peruana. Spread promedio de S/ 0.027 frente a S/ 0.080 de la banca. Registro ante SBS en ~30 días.</p>
+        <div class="meta">
+          <span class="tag">~27 empresas</span>
+          <span class="badge-blue">Registro SBS (~30d)</span>
+          <span class="tag">B2C · B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-fx.html">Ver detalle →</a>
+          <span class="capital">Capital: sin mínimo</span>
+        </div>
+      </div>
+
+      <div class="vert-card" data-type="b2b" data-reg="simple">
+        <div class="pct">8%</div>
+        <h3>FaaS / BaaS</h3>
+        <p>Infraestructura white-label para que terceros ofrezcan servicios financieros. APIs, core bancario en la nube, onboarding digital. Alto potencial en Open Finance.</p>
+        <div class="meta">
+          <span class="tag">~19 empresas</span>
+          <span class="tag">Sin licencia financiera</span>
+          <span class="tag">B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-faas.html">Ver detalle →</a>
+          <span class="capital">Capital: sin mínimo</span>
+        </div>
+      </div>
+
+      <div class="vert-card" data-type="b2c b2b" data-reg="simple">
+        <div class="pct">6%</div>
+        <h3>Activos Virtuales (Cripto)</h3>
+        <p>Perú tiene el 3° mayor volumen de transacciones con activos virtuales de Sudamérica. No requiere licencia prudencial, pero sí inscripción como PSAV ante UIF-Perú. Travel Rule obligatoria desde julio 2026.</p>
+        <div class="meta">
+          <span class="tag">~14 empresas</span>
+          <span class="badge-blue">Registro UIF (PSAV)</span>
+          <span class="tag">B2C · B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-cripto.html">Ver detalle →</a>
+          <span class="capital">Capital: sin mínimo</span>
+        </div>
+      </div>
+
+
+      <div class="vert-card" data-type="b2b" data-reg="simple">
+        <div class="pct">3%</div>
+        <h3>Factoring Digital</h3>
+        <p>Liquidez ágil a MYPEs mediante el descuento digital de facturas. Registro ante SBS en ~30 días, sin capital mínimo. Requiere integración con CAVALI.</p>
+        <div class="meta">
+          <span class="tag">~6 empresas</span>
+          <span class="badge-blue">Registro SBS (~30d)</span>
+          <span class="tag">B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-factoring.html">Ver detalle →</a>
+          <span class="capital">Capital: sin mínimo</span>
+        </div>
+      </div>
+
+      <div class="vert-card" data-type="b2c b2b" data-reg="regulada">
+        <div class="pct">3%</div>
+        <h3>Crowdfunding (FPF)</h3>
+        <p>Regulado por la SMV (DU 013-2020). Solo 4 entidades con autorización vigente a inicios de 2025. Segregación absoluta de fondos obligatoria.</p>
+        <div class="meta">
+          <span class="tag">~6 empresas</span>
+          <span class="badge-blue">Regulada SMV</span>
+          <span class="tag">B2C · B2B</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-crowdfunding.html">Ver detalle →</a>
+          <span class="capital">Capital: PEN 352,000</span>
+        </div>
+      </div>
+
+      <div class="vert-card" data-type="b2c b2b" data-reg="simple">
+        <div class="pct">Nicho</div>
+        <h3>Leasing (Arrendamiento Financiero y Operativo)</h3>
+        <p>Financiamiento de activos mediante estructuras operativas o financieras. Bajo nivel de regulación cuando se utilizan fondos propios. Clave: la estructura contractual determina la carga regulatoria.</p>
+        <div class="meta">
+          <span class="tag">B2B · B2C</span>
+          <span class="badge-blue">Registro SBS (~30d)</span>
+          <span class="tag">Código Civil</span>
+        </div>
+        <div class="link-row">
+          <a href="tipo-leasing.html">Ver detalle →</a>
+          <span class="capital">Capital: sin mínimo (no supervisado)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SANDBOX CTA -->
+<div class="sandbox-cta-bar reveal">
+  <div>
+    <h3>¿Quieres explorar Perú como oportunidad de inversión?</h3>
+    <p>Datos interactivos del ecosistema: penetración financiera, mapa regulatorio, comparativas regionales y proyecciones 2026.</p>
+  </div>
+  <a class="btn btn-white" href="sandbox.html" style="white-space:nowrap">Explorar el ecosistema →</a>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="assets/components.js"></script>
+<script src="assets/main.js"></script>
+<script>
+function filterVert(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.vert-card').forEach(card => {
+    if (type === 'all') { card.style.display = ''; return; }
+    const t = card.dataset.type || '';
+    const r = card.dataset.reg || '';
+    const show = (type === 'b2c' && t.includes('b2c')) ||
+                 (type === 'b2b' && t.includes('b2b')) ||
+                 (type === 'regulada' && r === 'regulada') ||
+                 (type === 'simple' && r === 'simple');
+    card.style.display = show ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

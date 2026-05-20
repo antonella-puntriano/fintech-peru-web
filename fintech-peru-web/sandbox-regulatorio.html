@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandbox Regulatorio Perú 2026 | SBS · SMV</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.sb-hero{background:var(--navy);padding:100px 52px 72px;position:relative;overflow:hidden}
+.sb-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(13,148,136,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.08) 1px,transparent 1px);background-size:72px 72px}
+.sb-hero-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 52px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.sb-h1{font-family:var(--fd);font-size:clamp(38px,5vw,64px);font-weight:800;color:#fff;line-height:1.0;letter-spacing:-0.03em;margin-bottom:16px}
+.sb-h1 em{font-style:normal;color:var(--teal3)}
+.sb-sub{color:rgba(255,255,255,0.5);font-size:16px;line-height:1.75;margin-bottom:28px}
+.sb-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08)}
+.sb-kpi{background:rgba(255,255,255,0.04);padding:28px 24px;text-align:center}
+.sb-kpi .big{font-family:var(--fd);font-size:52px;font-weight:800;color:var(--teal3);line-height:1;letter-spacing:-0.03em}
+.sb-kpi .lbl{font-family:var(--fm);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:8px;font-weight:500}
+.sb-kpi .sub{font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px;line-height:1.5}
+
+/* INTRO */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:56px}
+.intro-text h2{font-family:var(--fd);font-size:clamp(26px,3vw,38px);font-weight:800;color:var(--dark);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px}
+.intro-text p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.key-facts{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.kf{background:#fff;padding:20px 24px;display:flex;gap:16px;align-items:flex-start;border-left:3px solid transparent;transition:border-color .2s}
+.kf:hover{border-left-color:var(--teal)}
+.kf-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.kf h4{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.kf p{font-size:13px;color:var(--muted);line-height:1.6}
+.kf .highlight{color:var(--teal);font-weight:600}
+
+/* REGIMES */
+.regimes-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:48px}
+.regime-card{background:#fff;padding:40px 36px;border-top:4px solid transparent;transition:all .25s}
+.regime-card.r1{border-top-color:var(--teal)}
+.regime-card.r2{border-top-color:#7c3aed}
+.regime-badge{display:inline-block;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 12px;margin-bottom:16px;border-radius:2px}
+.rb-teal{background:var(--light);color:var(--teal2)}
+.rb-purple{background:#ede9fe;color:#7c3aed}
+.regime-card h3{font-family:var(--fd);font-size:22px;font-weight:800;color:var(--dark);margin-bottom:12px;letter-spacing:-0.01em}
+.regime-card .desc{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:20px}
+.regime-card ul{display:flex;flex-direction:column;gap:10px;padding-left:0;list-style:none}
+.regime-card ul li{font-size:14px;color:var(--text);line-height:1.6;padding-left:20px;position:relative}
+.regime-card ul li::before{content:'→';position:absolute;left:0;color:var(--teal);font-weight:700}
+.regime-ideal{margin-top:20px;padding:14px 18px;border-radius:0;font-size:13px;line-height:1.6}
+.ri-teal{background:var(--light);color:var(--teal2);border-left:3px solid var(--teal)}
+.ri-purple{background:#ede9fe;color:#6d28d9;border-left:3px solid #7c3aed}
+
+/* CONDICIONES */
+.cond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:48px}
+.cond-card{background:#fff;padding:32px 28px}
+.cond-card.green{border-top:3px solid #059669}
+.cond-card.red{border-top:3px solid #dc2626}
+.cond-card.amber{border-top:3px solid #d97706}
+.cond-icon{font-size:24px;margin-bottom:12px;display:block}
+.cond-card h4{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--dark);margin-bottom:10px}
+.cond-card ul{display:flex;flex-direction:column;gap:8px;padding-left:0;list-style:none}
+.cond-card ul li{font-size:13px;color:var(--muted);line-height:1.6;padding-left:16px;position:relative}
+.cond-card ul li::before{position:absolute;left:0}
+.cond-card.green ul li::before{content:'✓';color:#059669;font-weight:700}
+.cond-card.red ul li::before{content:'✗';color:#dc2626;font-weight:700}
+.cond-card.amber ul li::before{content:'!';color:#d97706;font-weight:700}
+
+/* PROCESO */
+.process-steps{display:flex;flex-direction:column;gap:0;position:relative;padding-left:72px;margin-top:48px}
+.process-steps::before{content:'';position:absolute;left:22px;top:22px;bottom:22px;width:2px;background:linear-gradient(180deg,var(--teal),var(--light))}
+.ps-num{position:absolute;left:-56px;top:28px;width:44px;height:44px;background:var(--navy);color:#fff;font-family:var(--fd);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--teal);z-index:1}
+
+.ps-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+/* SMV SANDBOX */
+.smv-box{background:var(--navy);padding:56px 52px;margin-top:0}
+.smv-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.smv-box h3{font-family:var(--fd);font-size:clamp(24px,3vw,38px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px}
+.smv-box p{color:rgba(255,255,255,0.5);font-size:15px;line-height:1.75;margin-bottom:16px}
+.smv-badge{display:inline-block;background:#7c3aed;color:#fff;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:0.06em;padding:4px 12px;margin-bottom:16px}
+.smv-facts{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.06)}
+.smv-fact{background:rgba(255,255,255,0.04);padding:18px 22px;display:flex;gap:12px;align-items:flex-start;border-left:2px solid transparent;transition:border-color .2s}
+.smv-fact:hover{border-left-color:var(--teal3)}
+.smf-icon{font-size:16px;flex-shrink:0;margin-top:2px}
+.smf-text h5{font-family:var(--fd);font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.smf-text p{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.55}
+
+/* RECOMENDACIONES */
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:48px}
+.rec-card{background:#fff;padding:32px 28px;border-top:3px solid var(--teal);transition:background .22s}
+.rec-card:hover{background:var(--light)}
+.rec-num{font-family:var(--fd);font-size:40px;font-weight:800;color:var(--light);line-height:1;margin-bottom:12px;letter-spacing:-0.03em}
+.rec-card h4{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px}
+.rec-card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+
+/* NUO CTA */
+.nuo-cta{background:var(--teal);padding:72px 52px;text-align:center}
+.nuo-cta-inner{max-width:680px;margin:0 auto}
+.nuo-cta h2{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:800;color:#fff;line-height:1.05;letter-spacing:-0.02em;margin-bottom:16px}
+.nuo-cta p{color:rgba(255,255,255,0.7);font-size:16px;line-height:1.7;margin-bottom:36px}
+.nuo-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .sb-hero{padding:90px 24px 56px}
+  .sb-hero-inner{grid-template-columns:1fr;gap:32px;padding:0}
+  .sb-kpis{grid-template-columns:repeat(3,1fr)}
+  .intro-grid{grid-template-columns:1fr;gap:40px}
+  .regimes-grid{grid-template-columns:1fr}
+  .cond-grid{grid-template-columns:1fr 1fr}
+  .rec-grid{grid-template-columns:1fr}
+  .smv-box{padding:48px 24px}
+  .smv-inner{grid-template-columns:1fr;gap:36px}
+  .nuo-cta{padding:56px 24px}
+  .process-steps{padding-left:56px}
+}
+@media(max-width:560px){
+  .cond-grid{grid-template-columns:1fr}
+  .sb-kpis{grid-template-columns:1fr}
+}
+
+@media(max-width:560px){
+  .sb-kpis{grid-template-columns:1fr;}
+  .rec-grid{grid-template-columns:1fr;}
+  .cond-grid{grid-template-columns:1fr;}
+  .regimes-grid{grid-template-columns:1fr;}
+  .process-steps{padding-left:48px;}
+  .ps-num{left:-42px;width:34px;height:34px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<div class="sb-hero">
+  <div class="sb-hero-inner">
+    <div>
+      <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span><a href="sandbox.html">Explorar Perú</a><span>›</span>Sandbox Regulatorio</div>
+      <div class="label label-light">Sandbox Regulatorio · SBS + SMV</div>
+      <div class="sb-h1">Valida tu modelo<br>antes de<br><em>licenciarte</em></div>
+      <p class="sb-sub">La Resolución SBS N° 04142-2025 abrió formalmente el Sandbox a fintechs y startups no supervisadas. Opera en condiciones reales sin asumir desde el día uno la carga de una licencia financiera plena.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-teal" href="abrir-empresa.html">Postular al Sandbox con NUO →</a>
+      </div>
+    </div>
+    <div class="sb-kpis">
+      <div class="sb-kpi"><div class="big">30</div><div class="lbl">Meses máximo de prueba</div><div class="sub">Ampliado con la última reforma. Prorrogable.</div></div>
+      <div class="sb-kpi"><div class="big">2</div><div class="lbl">Regímenes disponibles</div><div class="sub">Flexibilización y Extraordinario.</div></div>
+      <div class="sb-kpi"><div class="big">0</div><div class="lbl">Capital mínimo para postular</div><div class="sub">Sin capital regulatorio inicial para el Sandbox. Aplica capital si el modelo capta recursos del público.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUÉ ES -->
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="label reveal">¿Qué es el Sandbox Regulatorio?</div>
+    <div class="intro-grid reveal">
+      <div class="intro-text">
+        <h2>Un espacio controlado para innovar sin riesgo regulatorio total</h2>
+        <p>El Sandbox Regulatorio de la SBS es un entorno supervisado que permite a empresas experimentar temporalmente con modelos de negocio, productos o servicios financieros disruptivos bajo la supervisión directa del regulador, sin necesitar desde el inicio una licencia financiera completa.</p>
+        <p>Con la Resolución SBS N° 04142-2025, este mecanismo se abrió por primera vez formalmente a fintechs y startups no supervisadas — no solo a entidades financieras tradicionales. Un hito para el ecosistema peruano.</p>
+        <p>La SBS también tiene ahora la potestad de realizar <strong>convocatorias directas</strong> para pruebas piloto de interés público e incluso participar activamente compartiendo información técnica o validando capacidades mediante APIs.</p>
+      </div>
+      <div class="key-facts">
+        <div class="kf"><div class="kf-icon">📋</div><div><h4>Base legal</h4><p>Resolución SBS N° <span class="highlight">04142-2025</span> — actualización que amplió el acceso a no supervisados.</p></div></div>
+        <div class="kf"><div class="kf-icon">🏛</div><div><h4>Administrado por</h4><p>Superintendencia de Banca, Seguros y AFP (<span class="highlight">SBS</span>). La SMV evalúa su propio sandbox para 2026.</p></div></div>
+        <div class="kf"><div class="kf-icon">⏱</div><div><h4>Duración máxima</h4><p>Hasta <span class="highlight">30 meses</span> acumulados. Puede iniciarse con un plazo determinado y prorrogarse.</p></div></div>
+        <div class="kf"><div class="kf-icon">🔒</div><div><h4>Plan de salida obligatorio</h4><p>Las empresas deben presentar desde el inicio un cronograma de cierre, devolución de fondos y pago de compromisos.</p></div></div>
+        <div class="kf"><div class="kf-icon">🛡</div><div><h4>Garantías</h4><p>La SBS puede exigir <span class="highlight">garantías líquidas</span> (depósitos o fianzas bancarias) para proteger a los usuarios participantes.</p></div></div>
+        <div class="kf"><div class="kf-icon">⚠</div><div><h4>No es inmunidad regulatoria</h4><p>El Sandbox no exonera del <span class="highlight">SPLAFT</span>, ciberseguridad ni protección al consumidor. Estas obligaciones son activas desde el día uno.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DOS REGÍMENES -->
+<div class="bg2 section">
+  <div class="wrap">
+    <div class="label reveal">Los dos regímenes disponibles</div>
+    <h2 class="title reveal">¿Cuál aplica a tu modelo de negocio?</h2>
+    <p class="body-text reveal">La SBS opera bajo dos regímenes diferenciados. Elegir el correcto desde el inicio determina el alcance de las flexibilizaciones que puedes obtener.</p>
+    <div class="regimes-grid reveal">
+      <div class="regime-card r1">
+        <div class="regime-badge rb-teal">Régimen 1</div>
+        <h3>Régimen de Flexibilización</h3>
+        <p class="desc">Diseñado para modelos basados en actividades ya contempladas en la regulación vigente, pero que por su naturaleza tecnológica u operativa requieren que la SBS exima o flexibilice temporalmente algún requisito normativo específico.</p>
+        <ul>
+          <li>La actividad ya tiene una figura regulatoria existente en Perú</li>
+          <li>El modelo es reconocible, pero su implementación tecnológica genera fricción con algún requisito puntual</li>
+          <li>La SBS puede eximir parcialmente: capital mínimo, plazos de implementación, requisitos de infraestructura</li>
+          <li>El proceso de evaluación es más ágil que el Régimen Extraordinario</li>
+        </ul>
+        <div class="regime-ideal ri-teal">✓ <strong>Ideal para:</strong> fintechs que operan en pagos, lending o cambio de divisas con tecnología novedosa pero dentro de verticales reguladas existentes.</div>
+      </div>
+      <div class="regime-card r2">
+        <div class="regime-badge rb-purple">Régimen 2</div>
+        <h3>Régimen Extraordinario</h3>
+        <p class="desc">Diseñado para pruebas piloto de modelos de negocio que no se encuentran contemplados en la regulación actual peruana, pero que caen dentro del ámbito de competencia de la SBS.</p>
+        <ul>
+          <li>El modelo no tiene figura regulatoria existente en Perú</li>
+          <li>El producto o servicio es genuinamente disruptivo o emergente a nivel global</li>
+          <li>La SBS evalúa si el modelo cae dentro de su ámbito de supervisión antes de autorizar</li>
+          <li>Requiere documentación más exhaustiva y un plan de transición regulatoria claro</li>
+        </ul>
+        <div class="regime-ideal ri-purple">✓ <strong>Ideal para:</strong> modelos DeFi, tokenización de activos, open finance avanzado, BNPL embebido o cualquier vertical sin precedente regulatorio local.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LO QUE SÍ / NO / CUIDADO -->
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="label reveal">Condiciones de operación</div>
+    <h2 class="title reveal">Lo que el Sandbox permite, exige y prohíbe</h2>
+    <div class="cond-grid reveal">
+      <div class="cond-card green">
+        <span class="cond-icon">✅</span>
+        <h4>Lo que el Sandbox permite</h4>
+        <ul>
+          <li>Operar comercialmente con usuarios reales durante hasta 30 meses</li>
+          <li>Obtener exenciones temporales de requisitos regulatorios específicos</li>
+          <li>Acceder a información técnica y validación de capacidades de la SBS</li>
+          <li>Participar en convocatorias directas de interés público del regulador</li>
+          <li>Testear product-market fit antes de comprometer capital regulatorio pleno</li>
+          <li>Operar sin licencia financiera completa durante el período de prueba</li>
+        </ul>
+      </div>
+      <div class="cond-card red">
+        <span class="cond-icon">🚫</span>
+        <h4>Lo que el Sandbox NO exime</h4>
+        <ul>
+          <li>Sistema de Prevención de Lavado de Activos (SPLAFT) — obligatorio desde el día uno</li>
+          <li>Designación de Oficial de Cumplimiento ante la UIF-Perú</li>
+          <li>Normas de ciberseguridad (Resolución SBS N° 504-2021)</li>
+          <li>Protección al consumidor y transparencia de información</li>
+          <li>Gestión de riesgos operacionales</li>
+          <li>Protección de datos personales (Ley N° 29733)</li>
+        </ul>
+      </div>
+      <div class="cond-card amber">
+        <span class="cond-icon">⚠</span>
+        <h4>Riesgos a tener en cuenta</h4>
+        <ul>
+          <li>La autorización es temporal y no garantiza licencia definitiva</li>
+          <li>El incumplimiento de condiciones genera cancelación inmediata y multas</li>
+          <li>La SBS puede exigir garantías líquidas (depósitos o fianzas bancarias)</li>
+          <li>Al finalizar los 30 meses, la empresa debe licenciarse o cesar operaciones</li>
+          <li>No es recomendable si ya existe una figura regulatoria directamente aplicable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SMV SANDBOX -->
+<div class="smv-box">
+  <div class="smv-inner">
+    <div>
+      <div class="smv-badge">SMV · Agenda 2026</div>
+      <h3>La SMV también evalúa su propio Sandbox</h3>
+      <p>La Superintendencia del Mercado de Valores ha incluido en su Agenda Temprana 2026 la evaluación para implementar un Sandbox propio, enfocado exclusivamente en modelos innovadores vinculados al mercado de valores.</p>
+      <p>A diferencia del Sandbox SBS, el de la SMV tendría foco en la protección del inversionista minorista y cubriría verticales como WealthTech, plataformas de inversión alternativa y modelos híbridos de crowdfunding.</p>
+    </div>
+    <div class="smv-facts">
+      <div class="smv-fact"><div class="smf-icon">📊</div><div class="smf-text"><h5>WealthTech e inversión minorista</h5><p>Plataformas de acceso a mercados de capitales con modelos innovadores de distribución y pricing.</p></div></div>
+      <div class="smv-fact"><div class="smf-icon">🤝</div><div class="smf-text"><h5>Crowdfunding con modelos híbridos</h5><p>Modelos que combinan financiamiento participativo con instrumentos de mercado de valores.</p></div></div>
+      <div class="smv-fact"><div class="smf-icon">🛡</div><div class="smf-text"><h5>Foco en protección del inversionista</h5><p>El SMV priorizará la tutela del inversionista minorista como condición no negociable para cualquier piloto.</p></div></div>
+      <div class="smv-fact"><div class="smf-icon">📅</div><div class="smf-text"><h5>Agenda 2026 — en evaluación</h5><p>No tiene fecha de lanzamiento confirmada. Se recomienda monitorear los comunicados oficiales de la SMV.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RECOMENDACIONES -->
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="label reveal">Recomendaciones estratégicas</div>
+    <h2 class="title reveal">Antes de postular al Sandbox, considera esto</h2>
+    <div class="rec-grid reveal">
+      <div class="rec-card">
+        <div class="rec-num">01</div>
+        <h4>Evalúa si realmente lo necesitas</h4>
+        <p>Opta por el Sandbox únicamente si tu modelo es genuinamente novedoso. Si la actividad encaja perfectamente en una figura regulada existente — factoring, casa de cambio digital, lending con fondos propios — es más eficiente y rápido tramitar el registro correspondiente directamente ante la SBS.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">02</div>
+        <h4>Diseña el roadmap de licenciamiento desde el inicio</h4>
+        <p>Los 30 meses pasan rápido. Al finalizar, la SBS evaluará si crea un marco regulatorio definitivo para tu actividad. Debes estar preparado patrimonial y operativamente para tramitar tu licencia definitiva. No planificarlo desde el inicio es el error más común.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-num">03</div>
+        <h4>Alinea ciberseguridad antes de postular</h4>
+        <p>Antes de presentar el expediente, audita y alinea tus sistemas con la Resolución SBS N° 504-2021. El regulador no flexibilizará la protección de los datos transaccionales. Una debilidad aquí puede resultar en la cancelación inmediata de la autorización y multas significativas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA NUO -->
+<div class="nuo-cta">
+  <div class="nuo-cta-inner reveal">
+    <div class="badge-red" style="margin-bottom:16px;display:inline-block">NUO</div>
+    <h2>¿Tu modelo califica para el Sandbox?</h2>
+    <p>NUO acompaña el proceso completo: evaluación de elegibilidad, elaboración del expediente, implementación de SPLAFT y diseño del plan de salida. Hablemos antes de que presentes tu postulación.</p>
+    <div class="nuo-cta-btns">
+      <a class="btn btn-white" href="abrir-empresa.html">Consultar con NUO →</a>
+      <a class="btn btn-outline" href="mailto:legal@nuo.lat">legal@nuo.lat</a>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="assets/components.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

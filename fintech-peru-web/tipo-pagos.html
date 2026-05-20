@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagos y Transferencias | Tipos de Fintech Perú 2026</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.v-hero { background:var(--navy); padding:100px 52px 72px; position:relative; overflow:hidden; }
+.v-hero::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(13,148,136,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.08) 1px,transparent 1px); background-size:72px 72px; }
+.v-hero .inner { position:relative; z-index:1; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.v-hero-stat { background:rgba(255,255,255,.05); border:1px solid rgba(94,234,212,.2); padding:32px; }
+.v-hero-stat .row { display:flex; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.v-hero-stat .row:last-child { border-bottom:none; }
+.v-hero-stat .k { font-family:var(--fm); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.3); width:120px; flex-shrink:0; }
+.v-hero-stat .v { font-size:14px; color:rgba(255,255,255,.7); }
+.v-hero-stat .v strong { color:#fff; }
+.v-hero-stat .v .hi { color:var(--teal3); font-family:var(--fm); font-size:16px; }
+
+/* reg panel */
+.reg-box { background:var(--navy); border-radius:0; padding:48px; }
+.reg-box h3 { font-family:var(--fd); font-size:22px; font-weight:800; color:#fff; margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,.1); }
+
+/* actors */
+.actors-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); margin-top:48px; }
+.actor { background:#fff; padding:22px 18px; text-align:center; border-top:3px solid transparent; transition:all .2s; }
+.actor:hover { border-top-color:var(--teal); background:var(--light); }
+.actor .type { font-family:var(--fm); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin-bottom:6px; }
+.actor .name { font-family:var(--fd); font-size:14px; font-weight:700; color:var(--dark); }
+.actor .desc { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.5; }
+
+/* sidebar layout */
+.content-with-sidebar { display:grid; grid-template-columns:1fr 320px; gap:56px; align-items:start; }
+.sidebar-box { background:var(--navy); padding:32px; position:sticky; top:80px; }
+.sidebar-box h4 { font-family:var(--fd); font-size:15px; font-weight:700; color:#fff; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.1); }
+.sidebar-box p { font-size:13px; color:rgba(255,255,255,.5); line-height:1.65; margin-bottom:16px; }
+.sidebar-box .svc { display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.sidebar-box .svc:last-child { border-bottom:none; }
+.sidebar-box .svc .ico { font-size:16px; flex-shrink:0; }
+.sidebar-box .svc h5 { font-family:var(--fd); font-size:13px; font-weight:700; color:#fff; margin-bottom:3px; }
+.sidebar-box .svc p { font-size:12px; color:rgba(255,255,255,.4); margin-bottom:0; }
+
+/* timeline */
+.tl { display:flex; flex-direction:column; gap:0; position:relative; padding-left:64px; }
+.tl::before { content:''; position:absolute; left:20px; top:22px; bottom:22px; width:2px; background:linear-gradient(180deg,var(--teal),var(--light)); }
+.tl-item { padding:24px 0; border-bottom:1px solid var(--border); position:relative; }
+.tl-item:last-child { border-bottom:none; }
+.tl-num { position:absolute; left:-50px; top:24px; width:40px; height:40px; background:var(--navy); color:#fff; font-family:var(--fd); font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid var(--teal); z-index:1; }
+.tl-item h4 { font-family:var(--fd); font-size:16px; font-weight:700; color:var(--dark); margin-bottom:7px; }
+.tl-item p { font-size:13.5px; color:var(--muted); line-height:1.7; }
+.tl-pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+
+/* nav between verticals */
+.vert-nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-top:1px solid var(--border); margin-top:0; }
+.vert-nav a { font-family:var(--fm); font-size:12px; letter-spacing:.05em; color:var(--teal); text-decoration:none; }
+
+@media(max-width:900px){
+  .v-hero .inner{grid-template-columns:1fr;}
+  .v-hero-stat{display:none;}
+  .content-with-sidebar{grid-template-columns:1fr;}
+  .sidebar-box{position:static;}
+  .actors-grid{grid-template-columns:repeat(2,1fr);}
+  .v-hero{padding:90px 24px 56px;}
+}
+
+@media(max-width:560px){
+  .actors-grid{grid-template-columns:1fr;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .tl{padding-left:48px;}
+  .tl-num{left:-42px;width:34px;height:34px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="v-hero">
+  <div class="inner">
+    <div>
+      <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span><a href="tipos-fintech.html">Tipos de Fintech</a><span>›</span>Pagos y Transferencias</div>
+      <div class="label label-light">Vertical · 25% del ecosistema</div>
+      <h1 class="display" style="font-size:clamp(34px,4.5vw,62px)">Pagos y<br><em>Transferencias</em></h1>
+      <p style="color:rgba(255,255,255,.5);font-size:15px;line-height:1.75;max-width:480px;margin-top:18px">La vertical más grande y dinámica del ecosistema peruano. ~60 empresas activas, impulsadas por e-commerce e interoperabilidad obligatoria del BCRP.</p>
+    </div>
+    <div class="v-hero-stat">
+      <div class="row"><div class="k">Participación</div><div class="v"><span class="hi">25%</span> del ecosistema</div></div>
+      <div class="row"><div class="k">Empresas</div><div class="v"><strong>~60 activas</strong></div></div>
+      <div class="row"><div class="k">Capital mínimo</div><div class="v"><span class="hi">PEN 600K – 1.4M</span></div></div>
+      <div class="row"><div class="k">Tiempo</div><div class="v"><strong>12–18 meses</strong> para ETF</div></div>
+      <div class="row"><div class="k">Autoridad</div><div class="v">SBS + BCRP</div></div>
+      <div class="row"><div class="k">Mercado</div><div class="v">B2C · B2B</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="content-with-sidebar">
+      <div>
+        <!-- OVERVIEW -->
+        <div class="label reveal">Descripción del Mercado</div>
+        <h2 class="title reveal">El motor del ecosistema digital peruano</h2>
+        <p class="body-text reveal">La vertical de Pagos y Transferencias incluye pasarelas de pago, facilitadores, adquirentes, proveedores de billeteras digitales y soluciones de remesas internacionales. Su expansión reciente ha estado impulsada por el crecimiento del comercio electrónico, la digitalización post-pandemia y los procesos de interoperabilidad obligatoria promovidos por el BCRP.</p>
+
+        <div class="grid-3 reveal" style="margin-top:40px">
+          <div style="background:var(--light);padding:28px 24px">
+            <div style="font-family:var(--fd);font-size:36px;font-weight:800;color:var(--teal);line-height:1">165M</div>
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px">Tx adicionales / mes</div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5">Generadas por interoperabilidad BCRP desde 2024</p>
+          </div>
+          <div style="background:var(--light);padding:28px 24px">
+            <div style="font-family:var(--fd);font-size:36px;font-weight:800;color:var(--teal);line-height:1">442</div>
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px">Pagos digitales / adulto / año</div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5">Más de un pago digital por día por adulto</p>
+          </div>
+          <div style="background:var(--light);padding:28px 24px">
+            <div style="font-family:var(--fd);font-size:36px;font-weight:800;color:var(--teal);line-height:1">40%</div>
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px">Del Sistema Nacional de Pagos</div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5">Ya son pagos de bajo valor</p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:20px 24px;background:var(--navy);border-left:3px solid var(--teal3)">
+          <p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.6">📌 <strong style="color:#fff">Nota 2026:</strong> Con la entrada en vigencia de la Circular N° 0022-2025-BCRP (abril 2026), el ecosistema de pagos dejó de ser una zona gris. Pasarelas, adquirentes e iniciadores de pago que califiquen como ESP deberán provisionar capital mínimo de S/ 600,000 y obtener autorización previa del BCRP.</p>
+        </div>
+
+        <!-- MODELOS DE NEGOCIO -->
+        <div class="label reveal" style="margin-top:64px">Modelos de Negocio</div>
+        <h2 class="title reveal">¿Cómo opera esta vertical?</h2>
+        <div class="grid-2 reveal" style="margin-top:32px">
+          <div style="background:#fff;padding:28px;border:1px solid var(--border)">
+            <h4 style="font-family:var(--fd);font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px">💳 Billeteras Digitales</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.65">Independientes o vinculadas a cuentas de dinero electrónico. Interoperables por mandato del BCRP desde 2024.</p>
+          </div>
+          <div style="background:#fff;padding:28px;border:1px solid var(--border)">
+            <h4 style="font-family:var(--fd);font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px">🛒 Pasarelas E-commerce</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.65">Procesamiento de pagos para comercio electrónico con soporte multicurrency y múltiples métodos de pago.</p>
+          </div>
+          <div style="background:#fff;padding:28px;border:1px solid var(--border)">
+            <h4 style="font-family:var(--fd);font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px">📲 Pagos QR</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.65">El código QR se ha consolidado como el método más popular para pagos de bajo valor en el mercado peruano.</p>
+          </div>
+          <div style="background:#fff;padding:28px;border:1px solid var(--border)">
+            <h4 style="font-family:var(--fd);font-size:15px;font-weight:700;color:var(--dark);margin-bottom:10px">🌍 Remesas Internacionales</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.65">Transferencias transfronterizas. Requieren licencia ETF de la SBS. La diáspora peruana en el exterior representa un mercado significativo.</p>
+          </div>
+        </div>
+
+        <!-- REGULATORIO -->
+        <div class="label reveal" style="margin-top:64px">Marco Regulatorio</div>
+        <h2 class="title reveal">Requisitos para operar</h2>
+
+        <div class="reg-box reveal" style="margin-top:32px">
+          <h3>Empresa de Transferencia de Fondos (ETF) · SBS</h3>
+          <table class="reg-table">
+            <tr><td>Licencia</td><td>Autorización de Organización y Funcionamiento ante la <strong>SBS como ETF</strong></td></tr>
+            <tr><td>Estructura</td><td><strong>Sociedad Anónima (S.A.) obligatoria</strong> con Directorio</td></tr>
+            <tr><td>Capital mínimo</td><td><span class="hi">PEN 1,446,800</span> aportado 100% en efectivo (actualizado trimestralmente por SBS)</td></tr>
+            <tr><td>Tiempo</td><td><strong>12 a 18 meses</strong> — dos fases: Organización + Funcionamiento</td></tr>
+            <tr><td>Autoridad</td><td>Superintendencia de Banca, Seguros y AFP (SBS) + BCRP</td></tr>
+            <tr><td>SPLAFT</td><td>Oficial de Cumplimiento exclusivo · Manual PLAFT · Reportes periódicos · KYC/KYB</td></tr>
+            <tr><td>Marco legal</td><td>Ley N° 26702 · Resolución SBS N° 1025-2005 · Circular N° 0022-2025-BCRP</td></tr>
+            <tr><td>⚠ Alerta</td><td class="warn-text">Operar transferencias internacionales o manejar fondos de terceros sin esta licencia configura el delito de intermediación financiera ilegal</td></tr>
+          </table>
+        </div>
+
+        <div class="reg-box reveal" style="margin-top:2px">
+          <h3>Entidad / Proveedor de Servicios de Pago (ESP/PSP) · BCRP</h3>
+          <table class="reg-table">
+            <tr><td>Licencia</td><td>Autorización previa del BCRP para ESP prominentes · Registro informativo para ESP de menor impacto sistémico</td></tr>
+            <tr><td>Capital mínimo</td><td><span class="hi">PEN 600,000</span> para ESP con participación en sistemas de pagos prominentes</td></tr>
+            <tr><td>Tiempo</td><td>Proceso de autorización previa o registro. Plazo según complejidad.</td></tr>
+            <tr><td>Novedad</td><td class="ok-text">Circular N° 0022-2025-BCRP vigente desde <strong>abril 2026</strong> — nuevo reglamento que amplía el perímetro regulatorio del BCRP sobre pasarelas y adquirentes</td></tr>
+          </table>
+        </div>
+
+        <div class="alert-red reveal" style="margin-top:16px">⚠ <strong>Acción previa al ingreso:</strong> Someter el diagrama de flujo de fondos a una auditoría legal para determinar si la empresa califica como ESP. De ser el caso, provisionar el capital mínimo y afrontar el proceso de autorización.</div>
+
+        <!-- PASOS -->
+        <div class="label reveal" style="margin-top:64px">Hoja de Ruta</div>
+        <h2 class="title reveal">Pasos para obtener la licencia ETF</h2>
+        <div class="tl reveal" style="margin-top:36px">
+          <div class="tl-item"><div class="tl-num">01</div><h4>Constitución como S.A. en Perú</h4><p>Formación de la sociedad anónima con Directorio, capital social inicial y documentación apostillada del accionista extranjero.</p><div class="tl-pills"><span class="pill">SUNARP</span><span class="pill">Notaría</span><span class="pill">~2-3 semanas</span></div></div>
+          <div class="tl-item"><div class="tl-num">02</div><h4>Presentación de expediente de Organización</h4><p>Presentación ante la SBS del proyecto de estatutos, plan de negocios a 3 años, estructura accionaria, hoja de vida de directores y gerentes, y manual de gestión de riesgos.</p><div class="tl-pills"><span class="pill">SBS</span><span class="pill">~3-4 meses evaluación</span></div></div>
+          <div class="tl-item"><div class="tl-num">03</div><h4>Resolución de Organización</h4><p>La SBS emite la resolución que autoriza el proceso de organización. A partir de aquí, la empresa puede implementar sus sistemas tecnológicos y contratar personal.</p><div class="tl-pills"><span class="pill">SBS</span><span class="pill">Hito clave</span></div></div>
+          <div class="tl-item"><div class="tl-num">04</div><h4>Expediente de Funcionamiento</h4><p>Demostración a la SBS de que la empresa ha implementado todos los sistemas requeridos. Inspección in situ del regulador.</p><div class="tl-pills"><span class="pill">SBS</span><span class="pill">~2-3 meses</span></div></div>
+          <div class="tl-item"><div class="tl-num">05</div><h4>Resolución de Funcionamiento → Operación comercial</h4><p>La SBS emite la resolución definitiva. La empresa puede iniciar operaciones comerciales de transferencia de fondos.</p><div class="tl-pills"><span class="pill">Inicio de operaciones</span><span class="pill">Total: 12–18 meses</span></div></div>
+        </div>
+
+        <!-- ACTORES -->
+        <div class="label reveal" style="margin-top:64px">Actores del Mercado</div>
+        <h2 class="title reveal">Quiénes operan hoy en esta vertical</h2>
+        <div class="actors-grid reveal">
+          <div class="actor"><div class="type">Billetera Digital</div><div class="name">Yape</div><div class="desc">Billetera del BCP. Líder en volumen de transacciones.</div></div>
+          <div class="actor"><div class="type">Billetera Digital</div><div class="name">Plin</div><div class="desc">Billetera de BBVA, Interbank, Scotiabank y otros.</div></div>
+          <div class="actor"><div class="type">Pasarela / Billetera</div><div class="name">Mercado Pago</div><div class="desc">Ecosistema de pagos de Mercado Libre para LatAm.</div></div>
+          <div class="actor"><div class="type">Adquirente</div><div class="name">Niubiz</div><div class="desc">Líder en adquirencia con TPV y QR en el mercado.</div></div>
+          <div class="actor"><div class="type">Pasarela</div><div class="name">Izipay</div><div class="desc">Solución de pagos digitales para e-commerce y POS.</div></div>
+          <div class="actor"><div class="type">Facilitador</div><div class="name">Payku</div><div class="desc">Plataforma de pagos para LatAm. Entró en 2025.</div></div>
+          <div class="actor"><div class="type">Remesas / FX</div><div class="name">Global66</div><div class="desc">Transferencias y cambio de divisas regionales.</div></div>
+          <div class="actor"><div class="type">Cross-border</div><div class="name">One.lat</div><div class="desc">Pagos transfronterizos con licencia ETF en Perú.</div></div>
+        </div>
+
+        <div class="vert-nav reveal">
+          <span></span>
+          <a href="tipo-lending.html">Siguiente: Préstamos / Lending →</a>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div>
+        <div class="sidebar-box reveal">
+          <h4>¿Quieres ingresar a esta vertical?</h4>
+          <p>NUO acompaña el proceso completo de licenciamiento ETF/ESP ante la SBS y el BCRP, desde la constitución societaria hasta la obtención de la resolución de funcionamiento.</p>
+          <a class="btn btn-teal" href="abrir-empresa.html" style="width:100%;text-align:center;display:block;margin-bottom:16px">Abrir mi empresa →</a>
+          <a class="btn btn-outline" href="mailto:legal@nuo.lat" style="width:100%;text-align:center;display:block">Consulta gratuita</a>
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)">
+            <div style="font-family:var(--fm);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px">Servicios NUO para esta vertical</div>
+            <div class="svc"><div class="ico">🏗</div><div><h5>Estructuración S.A.</h5><p>Constitución y poderes apostillados</p></div></div>
+            <div class="svc"><div class="ico">🛡</div><div><h5>SPLAFT completo</h5><p>Oficial de Cumplimiento + UIF-Perú</p></div></div>
+            <div class="svc"><div class="ico">📋</div><div><h5>Expediente SBS</h5><p>Gestión íntegra del proceso ETF</p></div></div>
+            <div class="svc"><div class="ico">⚡</div><div><h5>Firma Digital API</h5><p>Para onboarding de clientes</p></div></div>
+            <div class="svc"><div class="ico">🔍</div><div><h5>Validación Biométrica</h5><p>KYC/KYB compatible con SBS</p></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="assets/components.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

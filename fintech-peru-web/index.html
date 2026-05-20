@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Fintech Perú 2026 | Àlaya Capital × NUO</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero { background: var(--navy); min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 100px 52px 80px; position: relative; overflow: hidden; gap: 60px; }
+.hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(13,148,136,0.1) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,0.1) 1px,transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse 70% 80% at 100% 50%, black 20%, transparent 70%); }
+.hero-left { position: relative; z-index: 1; }
+.hero-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(13,148,136,0.2); border: 1px solid rgba(94,234,212,0.3); color: var(--teal3); font-family: var(--fm); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 16px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
+.hero-badge::before { content:''; width:7px; height:7px; background:var(--teal3); border-radius:50%; animation: blink 2s infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1 { opacity:0; animation: fadeUp 0.7s 0.4s forwards; }
+.hero-sub { margin-top:28px; color:rgba(255,255,255,0.52); font-size:16px; line-height:1.75; max-width:480px; opacity:0; animation:fadeUp 0.7s 0.6s forwards; }
+.hero-actions { display:flex; gap:14px; margin-top:44px; opacity:0; animation:fadeUp 0.7s 0.8s forwards; }
+.hero-right { position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s 1s forwards; }
+.stats-card { background:rgba(255,255,255,0.05); border:1px solid rgba(94,234,212,0.2); backdrop-filter:blur(10px); padding:40px; }
+.stats-card-lbl { font-family:var(--fm); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--teal3); margin-bottom:28px; }
+.sg { display:grid; grid-template-columns:1fr 1fr; gap:28px 32px; }
+.s-num { font-family:var(--fd); font-size:38px; font-weight:800; color:#fff; letter-spacing:-.03em; line-height:1; }
+.s-num em { font-style:normal; color:var(--teal3); }
+.s-lbl { font-family:var(--fm); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.35); margin-top:6px; }
+.s-div { height:1px; background:rgba(94,234,212,.15); margin:28px 0; }
+.s-note { font-size:12px; color:rgba(255,255,255,.3); font-style:italic; line-height:1.55; }
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* overview cards */
+.overview-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:56px; }
+.ov-card { background:#fff; padding:36px 32px; border-top:3px solid transparent; transition:all .25s; }
+.ov-card:hover { background:var(--light); border-top-color:var(--teal); }
+.ov-card .icon { font-size:22px; margin-bottom:14px; display:block; }
+.ov-card h3 { font-family:var(--fd); font-size:15px; font-weight:700; color:var(--dark); margin-bottom:10px; }
+.ov-card p { font-size:13.5px; color:var(--muted); line-height:1.7; }
+.ov-num { display:inline-block; margin-top:16px; font-family:var(--fd); font-size:24px; font-weight:800; color:var(--teal); }
+
+/* vertical previews */
+.vert-preview { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--border); margin-top:48px; }
+.vp { background:#fff; padding:26px 22px; position:relative; overflow:hidden; transition:background .2s; cursor:pointer; text-decoration:none; display:block; }
+.vp::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--teal); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+.vp:hover { background:var(--light); }
+.vp:hover::after { transform:scaleX(1); }
+.vp-pct { font-family:var(--fd); font-size:30px; font-weight:800; color:var(--teal); letter-spacing:-.03em; line-height:1; }
+.vp-name { font-family:var(--fd); font-size:12px; font-weight:700; color:var(--dark); margin:6px 0 6px; line-height:1.3; }
+.vp-count { font-family:var(--fm); font-size:10px; color:var(--muted); }
+.vp-arrow { position:absolute; bottom:16px; right:16px; color:var(--teal); font-size:16px; opacity:0; transition:opacity .2s; }
+.vp:hover .vp-arrow { opacity:1; }
+
+/* sandbox teaser */
+.sandbox-teaser { background:var(--navy); padding:80px 52px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.sandbox-teaser-right { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:rgba(255,255,255,.08); }
+.st-cell { background:rgba(255,255,255,.04); padding:28px 24px; }
+.st-cell h4 { font-family:var(--fd); font-size:13px; font-weight:700; color:#fff; margin-bottom:6px; }
+.st-cell p { font-size:12px; color:rgba(255,255,255,.4); line-height:1.6; }
+.st-cell .big { font-family:var(--fd); font-size:36px; font-weight:800; color:var(--teal3); letter-spacing:-.03em; line-height:1; margin-bottom:4px; }
+
+/* nuo strip */
+.nuo-strip { background:var(--teal); padding:64px 52px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.nuo-strip-services { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ns { display:flex; gap:12px; align-items:flex-start; }
+.ns-icon { width:34px; height:34px; background:rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+.ns h4 { font-family:var(--fd); font-size:13px; font-weight:700; color:#fff; margin-bottom:3px; }
+.ns p { font-size:12px; color:rgba(255,255,255,.6); line-height:1.5; }
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:100px 24px 60px;}
+  .hero-right{display:none;}
+  .overview-grid{grid-template-columns:1fr 1fr;}
+  .vert-preview{grid-template-columns:repeat(2,1fr);}
+  .sandbox-teaser{grid-template-columns:1fr;padding:60px 24px;}
+  .nuo-strip{grid-template-columns:1fr;padding:60px 24px;}
+  .nuo-strip-services{grid-template-columns:1fr;}
+}
+
+@media(max-width:560px){
+  .hero{padding:90px 20px 48px;}
+  .overview-grid{grid-template-columns:1fr;}
+  .vert-preview{grid-template-columns:1fr 1fr;}
+  .sandbox-teaser-right{grid-template-columns:1fr 1fr;}
+  .hero h1{font-size:36px;}
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Informe Técnico Regulatorio · Edición 2026</div>
+    <h1 class="display">Guía Fintech<br><em>Perú 2026</em></h1>
+    <p class="hero-sub">El mapa regulatorio, operativo y estratégico para empresas que evalúan ingresar al mercado peruano. </p>
+    <div class="hero-actions">
+      <a class="btn btn-teal" href="tipos-fintech.html">Explorar verticales</a>
+      <a class="btn btn-ghost" href="sandbox.html">Explorar Perú como oportunidad →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stats-card">
+      <div class="stats-card-lbl">Ecosistema Fintech Perú · Datos clave 2024–2026</div>
+      <div class="sg">
+        <div><div class="s-num">200<em>+</em></div><div class="s-lbl">Fintechs activas</div></div>
+        <div><div class="s-num">44<em>%</em></div><div class="s-lbl">De origen extranjero</div></div>
+        <div><div class="s-num">442</div><div class="s-lbl">Pagos digitales / adulto / año</div></div>
+        <div><div class="s-num">3.4<em>%</em></div><div class="s-lbl">Crecimiento PBI 2025</div></div>
+      </div>
+      <div class="s-div"></div>
+      <div class="s-note">Solo el 33% de adultos tiene crédito formal y el 28% de las MYPEs acceden a financiamiento bancario tradicional. El 75.5% de fintechs apunta al segmento no bancarizado. La oportunidad es estructural.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ENTORNO MACRO -->
+<div class="white-bg section">
+  <div class="wrap">
+    <div class="label reveal">01 — Entorno Macroeconómico</div>
+    <h2 class="title reveal">Por qué Perú es la apuesta correcta en 2026</h2>
+    <p class="body-text reveal">Estabilidad monetaria, economía bimonetaria sin restricciones cambiarias y una brecha de inclusión financiera que define el market fit de las fintech.</p>
+    <div class="overview-grid reveal">
+      <div class="ov-card"><span class="icon">📈</span><h3>Crecimiento económico sostenido</h3><p>Al cierre de 2025, la economía acumuló un crecimiento del 3.4%, impulsado por inversión bruta fija (10.8%) y consumo de hogares (3.1%).</p><span class="ov-num">3.4% PBI 2025</span></div>
+      <div class="ov-card"><span class="icon">💱</span><h3>Estabilidad monetaria</h3><p>El BCRP opera con meta de inflación 1%–3% desde 2002. A inicios de 2026, las expectativas a 12 meses se ubican en 2.0%, el centro exacto del rango meta.</p><span class="ov-num">2.0% inflación</span></div>
+      <div class="ov-card"><span class="icon">🌐</span><h3>Economía bimonetaria</h3><p>Perú opera en soles y dólares sin controles de capitales. Las fintech FX ofrecen un spread de S/ 0.027 frente a S/ 0.080 de la banca tradicional.</p><span class="ov-num">3× menor spread FX</span></div>
+      <div class="ov-card"><span class="icon">🏦</span><h3>Brecha de inclusión</h3><p>Solo el 33% de adultos tiene crédito formal y el 28% de MYPEs accede a financiamiento bancario. El 75.5% de fintechs apunta al segmento no bancarizado.</p><span class="ov-num">67% sin crédito formal</span><p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5">Solo el 28% de las MYPEs accede a financiamiento bancario tradicional.</p></div>
+      <div class="ov-card"><span class="icon">📱</span><h3>Explosión de pagos digitales</h3><p>+165 millones de transacciones mensuales adicionales por la interoperabilidad mandatada por el BCRP. Los pagos de bajo valor representan el 40% del sistema.</p><span class="ov-num">442 tx/adulto/año</span></div>
+      <div class="ov-card"><span class="icon">🌍</span><h3>Superávit comercial histórico</h3><p>La balanza comercial alcanzó USD 34,573 millones en 2025, impulsada por exportaciones que superaron los USD 93,000 millones.</p><span class="ov-num">USD 34,573 M</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VERTICALES PREVIEW -->
+<div class="bg2 section">
+  <div class="wrap">
+    <div class="label reveal">02 — Verticales Fintech</div>
+    <h2 class="title reveal">8 tipos de fintech. Un ecosistema en maduración.</h2>
+    <p class="body-text reveal">más de 200 fintechs activas divididas en partes iguales entre B2C y B2B. Cada vertical tiene su propio marco regulatorio, actores y oportunidad.</p>
+    <div class="vert-preview reveal">
+      <a class="vp" href="tipo-pagos.html"><div class="vp-pct">25%</div><div class="vp-name">Pagos y Transferencias</div><div class="vp-count">~60 empresas</div><div class="vp-arrow">→</div></a>
+      <a class="vp" href="tipo-lending.html"><div class="vp-pct">23%</div><div class="vp-name">Préstamos / Lending</div><div class="vp-count">~54 empresas</div><div class="vp-arrow">→</div></a>
+      <a class="vp" href="tipos-fintech.html"><div class="vp-pct">12%</div><div class="vp-name">Gestión Financiera</div><div class="vp-count">~29 empresas</div><div class="vp-arrow">→</div></a>
+      <a class="vp" href="tipos-fintech.html"><div class="vp-pct">11%</div><div class="vp-name">Cambio de Divisas</div><div class="vp-count">~27 empresas</div><div class="vp-arrow">→</div></a>
+      <a class="vp" href="tipos-fintech.html"><div class="vp-pct">8%</div><div class="vp-name">FaaS / BaaS</div><div class="vp-count">~19 empresas</div><div class="vp-arrow">→</div></a>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a class="btn btn-teal" href="tipos-fintech.html">Ver las 10 verticales →</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SANDBOX TEASER -->
+<div class="sandbox-teaser">
+  <div class="reveal">
+    <div class="label label-light">03 — Explorador del Ecosistema</div>
+    <h2 class="title title-light">Explora Perú como oportunidad de inversión</h2>
+    <p class="body-text body-text-light" style="margin-top:16px">Datos interactivos del ecosistema fintech peruano: penetración por vertical, mapa regulatorio, comparativas regionales y proyecciones 2026.</p>
+    <div style="display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;">
+      <a class="btn btn-white" href="sandbox.html">Explorar el ecosistema →</a>
+    </div>
+  </div>
+  <div class="sandbox-teaser-right reveal">
+    <div class="st-cell"><div class="big">50%</div><h4>Mercado B2C</h4><p>Consumidor final: pagos, crédito de consumo, cambio de divisas</p></div>
+    <div class="st-cell"><div class="big">50%</div><h4>Mercado B2B</h4><p>Empresas: factoring, gestión financiera, FaaS para MYPEs</p></div>
+    <div class="st-cell"><div class="big">165M</div><h4>Tx adicionales / mes</h4><p>Generadas por interoperabilidad obligatoria del BCRP desde 2024</p></div>
+    <div class="st-cell"><div class="big">3°</div><h4>Activos Virtuales</h4><p>Perú tiene el 3° mayor volumen de transacciones con activos virtuales de Sudamérica</p></div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="assets/components.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
